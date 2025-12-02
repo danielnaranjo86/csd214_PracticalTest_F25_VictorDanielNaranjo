@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: csd214_practical_db
+    environment:
+      MYSQL_ROOT_PASSWORD: itstudies12345   # root password
+      MYSQL_DATABASE: csd214_test_db       # <- matches the test instructions
+      MYSQL_USER: csd214                   # app user
+      MYSQL_PASSWORD: itstudies12345       # app user password
+    ports:
+      - "3333:3306"                        # host:container (DB reachable on localhost:3334)
+    volumes:
+      # Named volume alternative (commented out):
+      # - db_data:/var/lib/mysql
+      # Bind mount to local folder for persistence:
+      - ./volumes/mysql:/var/lib/mysql
+    restart: always
+
+volumes:
+  db_data:
